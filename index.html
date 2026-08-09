@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMEN | Carolina Pineda - Beauty Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Anime.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --white: #FFFFFF;
+            --off-white: #F9F9F9;
+            --gray-50: #F2F2F2;
+            --gray-100: #E5E5E5;
+            --gray-300: #D4D4D4;
+            --gray-500: #737373;
+            --gray-800: #262626;
+            --gray-900: #171717;
+            --text-main: var(--gray-900);
+            --text-muted: var(--gray-500);
+            
+            --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-subtle: 0 10px 40px -10px rgba(0,0,0,0.05);
+            --shadow-hover: 0 20px 50px -12px rgba(0,0,0,0.1);
+            
+            --font-sans: 'Manrope', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; cursor: default; }
+        
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            color: var(--text-main);
+            background: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { width: 100%; display: block; }
+
+        /* ===== TIPOGRAFÍA ===== */
+        h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 400; line-height: 1.1; }
+        
+        h1 { 
+            font-size: clamp(3rem, 6vw, 5.5rem); 
+            letter-spacing: -0.02em; 
+            margin-bottom: 2rem;
+        }
+        
+        h2 { 
+            font-size: clamp(2rem, 4vw, 3rem); 
+            margin-bottom: 1.5rem; 
+            position: relative;
+        }
+
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; font-family: var(--font-sans); font-weight: 300; letter-spacing: -0.01em; }
+        
+        p { 
+            margin-bottom: 1.5rem; 
+            color: var(--text-muted); 
+            font-weight: 300;
+            font-size: 1.05rem;
+        }
+
+        /* ===== LAYOUT ===== */
+        section { padding: 8rem 0; position: relative; }
+        
+        .container {
+            width: 90%; max-width: 1400px; margin: 0 auto; padding: 0 2rem;
+            position: relative; z-index: 2;
+        }
+
+        .section-header {
+            text-align: center; margin-bottom: 6rem;
+            max-width: 700px; margin-left: auto; margin-right: auto;
+        }
+
+        /* ===== BOTONES ===== */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--gray-900); color: var(--white);
+            padding: 18px 42px;
+            border-radius: 0;
+            text-decoration: none; font-weight: 400;
+            letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.8rem;
+            position: relative; overflow: hidden;
+            border: 1px solid var(--gray-900);
+            transition: var(--transition-smooth);
+        }
+        
+        .btn i { margin-left: 12px; font-size: 0.8rem; }
+        
+        .btn:hover {
+            background: var(--white);
+            color: var(--gray-900);
+            transform: translateY(-5px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gray-900);
+            border: 1px solid var(--gray-300);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--gray-900);
+            background: transparent;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            padding: 1.5rem 0; transition: var(--transition-smooth);
+            mix-blend-mode: difference; color: var(--white);
+        }
+        
+        header.scrolled { 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(12px); 
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--gray-100);
+            mix-blend-mode: normal;
+            color: var(--gray-900);
+        }
+        
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-family: var(--font-serif); font-size: 1.8rem;
+            font-weight: 600; letter-spacing: -0.03em;
+        }
+        
+        .nav-links { display: flex; gap: 3rem; }
+        
+        .nav-links a {
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em;
+            position: relative; padding-bottom: 5px; opacity: 0.7; transition: 0.3s;
+        }
+        
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 1px; background: currentColor;
+            transform: scaleX(0); transform-origin: right; transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        .nav-links a:hover { opacity: 1; }
+        .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+        
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh; min-height: 700px;
+            display: flex; align-items: center;
+            overflow: hidden;
+            background: var(--off-white);
+        }
+
+        .hero-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+        }
+
+        .hero-visual {
+            position: relative; height: 80vh;
+            overflow: hidden;
+        }
+
+        .hero-img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(100%); transition: filter 1s ease;
+        }
+        
+        .hero-img:hover { filter: grayscale(0%); }
+
+        .hero::before {
+            content: ''; position: absolute; top: 0; right: 0;
+            width: 40%; height: 100%; background: var(--gray-50);
+            z-index: 0;
+        }
+
+        /* ===== SERVICIOS ===== */
+        .services-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2px; 
+            background: var(--gray-100); 
+            border: 1px solid var(--gray-100);
+        }
+        
+        .service-card {
+            background: var(--white); padding: 4rem 2.5rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-card:hover { background: var(--off-white); }
+        
+        .service-number {
+            font-family: var(--font-serif); font-size: 3rem; color: var(--gray-100);
+            position: absolute; top: 1rem; right: 1.5rem; transition: 0.3s;
+        }
+        
+        .service-card:hover .service-number { color: var(--gray-300); }
+
+        .service-price {
+            display: block; margin: 1.5rem 0;
+            font-family: var(--font-sans); font-size: 1rem;
+            color: var(--gray-500); font-weight: 400;
+        }
+
+        .service-features li {
+            font-size: 0.9rem; color: var(--gray-500);
+            margin-bottom: 0.5rem; display: flex; align-items: center;
+        }
+        
+        .service-features li::before {
+            content: '•'; color: var(--gray-300); margin-right: 10px; font-size: 1.2rem;
+        }
+
+        /* ===== ABOUT ===== */
+        .about { background: var(--gray-900); color: var(--white); }
+        .about h2 { color: var(--white); }
+        .about p { color: var(--gray-300); }
+        
+        .about-layout {
+            display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: center;
+        }
+
+        .stats-row {
+            display: flex; gap: 4rem; margin-top: 4rem; border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+        }
+        
+        .stat-item h4 { font-size: 2.5rem; font-family: var(--font-serif); margin-bottom: 0; color: var(--white); }
+        .stat-item span { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-500); }
+
+        /* ===== EQUIPO (CAROLINA PINEDA) ===== */
+        .team-wrapper {
+            display: flex; justify-content: center; align-items: center;
+            flex-direction: column;
+        }
+
+        .team-member { text-align: center; max-width: 500px; }
+        
+        .team-img-wrap {
+            height: 400px; overflow: hidden; margin-bottom: 3rem;
+            position: relative; border-radius: 200px 200px 0 0; /* Arco sutil */
+        }
+        
+        .team-img-wrap img {
+            width: 100%; height: 100%; object-fit: cover;
+            filter: grayscale(100%); transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.8s;
+        }
+        
+        .team-member:hover .team-img-wrap img { transform: scale(1.05); filter: grayscale(0%); }
+        
+        .team-role {
+            display: inline-block; padding: 0.5rem 1rem; border: 1px solid var(--gray-300);
+            text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.1em;
+            margin-bottom: 1.5rem; color: var(--gray-500);
+        }
+
+        /* ===== GALERÍA ===== */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 300px; gap: 1rem;
+        }
+        
+        .gallery-item {
+            position: relative; overflow: hidden; cursor: crosshair;
+        }
+        
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+        
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.7s ease;
+            filter: grayscale(100%);
+        }
+        
+        .gallery-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+
+        /* ===== TESTIMONIOS ===== */
+        .testimonial-container {
+            max-width: 800px; margin: 0 auto; text-align: center;
+        }
+        
+        .quote-icon {
+            font-size: 4rem; color: var(--gray-100); font-family: var(--font-serif);
+            margin-bottom: 2rem; display: block;
+        }
+        
+        .testimonial-text {
+            font-size: 1.8rem; font-family: var(--font-serif); font-style: italic;
+            color: var(--gray-900); line-height: 1.4; margin-bottom: 2rem;
+            display: none; 
+        }
+        
+        .testimonial-text.active { display: block; }
+        
+        .testimonial-author { font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-500); }
+
+        /* ===== CONTACTO ===== */
+        .contact-wrapper {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+            background: var(--off-white);
+        }
+        
+        .contact-info {
+            padding: 6rem; background: var(--white);
+        }
+        
+        .contact-form {
+            padding: 6rem; background: var(--gray-50);
+        }
+        
+        .info-item { margin-bottom: 3rem; }
+        .info-item h4 { font-family: var(--font-sans); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; color: var(--gray-500); }
+        .info-item p { font-size: 1.2rem; color: var(--gray-900); margin-bottom: 0; }
+        
+        .form-control {
+            width: 100%; padding: 15px 0; background: transparent;
+            border: none; border-bottom: 1px solid var(--gray-300);
+            font-family: var(--font-sans); font-size: 1rem; color: var(--gray-900);
+            transition: 0.3s; border-radius: 0;
+        }
+        
+        .form-control:focus { outline: none; border-color: var(--gray-900); }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--gray-900); color: var(--white); padding: 6rem 0 3rem;
+            font-size: 0.9rem;
+        }
+        
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem;
+            margin-bottom: 6rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4rem;
+        }
+        
+        .footer-col h5 { font-family: var(--font-sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2rem; color: var(--gray-500); }
+        
+        .footer-links li { margin-bottom: 1rem; }
+        .footer-links a { color: var(--gray-300); transition: 0.3s; }
+        .footer-links a:hover { color: var(--white); padding-left: 5px; }
+
+        /* ===== ANIMATION UTILS ===== */
+        .reveal-text { overflow: hidden; display: block; }
+        .reveal-text span { display: block; transform: translateY(100%); }
+        
+        .fade-up { opacity: 0; transform: translateY(40px); }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-visual { height: 50vh; order: -1; }
+            .about-layout { grid-template-columns: 1fr; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 5rem 0; }
+            .nav-links { display: none; position: fixed; top: 0; right: 0; height: 100vh; width: 80%; background: var(--white); flex-direction: column; justify-content: center; align-items: center; z-index: 999; box-shadow: -10px 0 30px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; z-index: 1001; }
+            .stats-row { flex-direction: column; gap: 2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">LUMEN.</a>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#nosotros">Estudio</a></li>
+                    <li><a href="#equipo">Carolina</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="reveal-text">
+                        <span class="hero-title">Belleza &</span>
+                    </div>
+                    <div class="reveal-text">
+                        <span class="hero-title">Bienestar.</span>
+                    </div>
+                    <p style="margin-top: 2rem; opacity: 0;" class="hero-subtitle">
+                        Espacio exclusivo de cosmética dirigido por Carolina Pineda. 
+                        Tratamientos especializados en uñas, pestañas y cejas en Quito.
+                    </p>
+                    <div style="margin-top: 3rem; opacity: 0;" class="hero-btn">
+                        <a href="#contacto" class="btn">Reservar Cita</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <!-- Imagen relajante de uñas o spa -->
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Lumen Studio" class="hero-img anime-parallax">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Nuestros Servicios</h2>
+                <p>Detalles precisos y técnicas avanzadas para resaltar tu belleza natural.</p>
+            </div>
+            <div class="services-grid">
+                <!-- Servicio 1: Cejas -->
+                <div class="service-card fade-up">
+                    <span class="service-number">01</span>
+                    <h3>Diseño de Cejas</h3>
+                    <span class="service-price">Desde $20</span>
+                    <p>Perfilado experto para enmarcar tu rostro con la forma perfecta.</p>
+                    <ul class="service-features">
+                        <li>Diseño de forma y pinzado</li>
+                        <li>Tintado de cejas</li>
+                        <li>Laminado de cejas</li>
+                        <li>Mantenimiento</li>
+                    </ul>
+                </div>
+                
+                <!-- Servicio 2: Uñas -->
+                <div class="service-card fade-up">
+                    <span class="service-number">02</span>
+                    <h3>Manicure & Pedicure</h3>
+                    <span class="service-price">Desde $25</span>
+                    <p>Cuidado de uñas con productos premium y técnicas sanitarias.</p>
+                    <ul class="service-features">
+                        <li>Manicure Spa y Ruso</li>
+                        <li>Pedicure con hidratación</li>
+                        <li>Uñas en Gel y Acrílico</li>
+                        <li>Arte en uñas minimalista</li>
+                    </ul>
+                </div>
+                
+                <!-- Servicio 3: Pestañas -->
+                <div class="service-card fade-up">
+                    <span class="service-number">03</span>
+                    <h3>Pestañas</h3>
+                    <span class="service-price">Desde $35</span>
+                    <p>Extensiones y tratamientos para lograr una mirada profunda y natural.</p>
+                    <ul class="service-features">
+                        <li>Extensiones Volumen Ruso</li>
+                        <li>Lifting de Pestañas</li>
+                        <li>Tintado de pestañas</li>
+                        <li>Relleno y mantenimiento</li>
+                    </ul>
+                </div>
+
+                <!-- Servicio 4: Masajes -->
+                <div class="service-card fade-up">
+                    <span class="service-number">04</span>
+                    <h3>Masajes & Relax</h3>
+                    <span class="service-price">Desde $40</span>
+                    <p>Terapias manuales para aliviar el estrés y mejorar la circulación.</p>
+                    <ul class="service-features">
+                        <li>Masaje relajante facial/corporal</li>
+                        <li>Drenaje linfático manual</li>
+                        <li>Masaje descontracturante</li>
+                        <li>Piedras calientes</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="about">
+        <div class="container">
+            <div class="about-layout">
+                <div class="about-text fade-up">
+                    <h2>Filosofía LUMEN</h2>
+                    <p>Entendemos la belleza como una forma de respeto propio. En LUMEN, nos especializamos en los detalles que marcan la diferencia: la curva perfecta de una ceja, la durabilidad de un esmalte o la fuerza natural de tus pestañas.</p>
+                    <p>Nuestro estudio es un santuario de calma en medio de la ciudad, donde cada sesión es una experiencia personalizada y higiénica.</p>
+                    
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <h4 class="counter" data-target="1200">0</h4>
+                            <span>Clientes Felices</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4 class="counter" data-target="5">0</h4>
+                            <span>Años Exp.</span>
+                        </div>
+                        <div class="stat-item">
+                            <h4 class="counter" data-target="100">0</h4>
+                            <span>% Dedicación</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual fade-up">
+                    <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" style="filter: grayscale(100%) contrast(1.1);" alt="Interior Studio">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo: Solo Carolina Pineda -->
+    <section id="equipo">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>La Especialista</h2>
+                <p>Conoce a la mente creativa detrás de LUMEN.</p>
+            </div>
+            
+            <div class="team-wrapper">
+                <div class="team-member fade-up">
+                    <div class="team-img-wrap">
+                        <!-- Imagen de una mujer profesional -->
+                        <img src="https://images.unsplash.com/photo-1595959183082-7bce70848679?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Carolina Pineda">
+                    </div>
+                    <span class="team-role">Cosmetóloga & Nail Artist</span>
+                    <h3>Carolina Pineda</h3>
+                    <p style="margin-top: 1rem; max-width: 400px; margin-left: auto; margin-right: auto;">
+                        Especializada en diseño de cejas y técnicas de uñas avanzadas. 
+                        Mi pasión es realzar la belleza natural de cada cliente con precisión y arte.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" style="padding-top: 0;">
+        <div class="gallery-grid">
+            <div class="gallery-item fade-up">
+                <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059e98b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Nails">
+            </div>
+            <div class="gallery-item fade-up">
+                <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Eyebrows">
+            </div>
+            <div class="gallery-item fade-up">
+                <img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lashes">
+            </div>
+            <div class="gallery-item fade-up">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Spa">
+            </div>
+            <div class="gallery-item fade-up">
+                <img src="https://images.unsplash.com/photo-1632421537160-6c7d8226389d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Detail">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section id="testimonios">
+        <div class="container">
+            <div class="testimonial-container">
+                <span class="quote-icon">"</span>
+                <div class="testimonial-slider">
+                    <div class="testimonial-text active">
+                        Carolina es simplemente la mejor. Mis cejas nunca habían tenido la forma perfecta hasta que llegué a LUMEN. ¡Totalmente recomendado!
+                    </div>
+                    <div class="testimonial-text">
+                        El ambiente es increíblemente relajante. Hice mi manicure spa y el pedicure, duraron semanas. El trato es muy profesional.
+                    </div>
+                    <div class="testimonial-text">
+                        Me hice el lifting de pestañas y el resultado fue natural pero impactante. Me encanta no tener que usar maquillaje.
+                    </div>
+                </div>
+                <div class="testimonial-author fade-up">
+                    — Clientas Satisfechas
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <div class="contact-wrapper">
+            <div class="contact-info fade-up">
+                <h2>Reserva tu Cita</h2>
+                <div class="info-item">
+                    <h4>Ubicación</h4>
+                    <p>Av. Amazonas N23-45, Quito</p>
+                </div>
+                <div class="info-item">
+                    <h4>Contacto Directo</h4>
+                    <p>info@lumen.ec<br>+593 99 123 4567</p>
+                </div>
+                <div class="info-item">
+                    <h4>Horarios</h4>
+                    <p>Lun - Vie: 09:00 - 19:00<br>Sáb: 10:00 - 16:00</p>
+                </div>
+            </div>
+            <div class="contact-form fade-up">
+                <form id="reservaForm">
+                    <div style="margin-bottom: 2rem;">
+                        <input type="text" class="form-control" placeholder="Tu Nombre" required>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <input type="email" class="form-control" placeholder="Tu Email" required>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <select class="form-control" required>
+                            <option value="" disabled selected>Selecciona Servicio</option>
+                            <option value="cejas">Diseño de Cejas</option>
+                            <option value="uñas">Manicure / Pedicure</option>
+                            <option value="pestañas">Pestañas</option>
+                            <option value="masajes">Masajes</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-outline" style="width: 100%;">Confirmar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo" style="font-size: 2rem; color: var(--white); display:block; margin-bottom:1.5rem;">LUMEN.</a>
+                    <p style="color: var(--gray-500);">Estudio de cosmetología experto en cejas, uñas y pestañas. Calidad y diseño en cada detalle.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Navegación</h5>
+                    <ul class="footer-links">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#equipo">Carolina</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Legal</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacidad</a></li>
+                        <li><a href="#">Términos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Social</h5>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; color: var(--gray-500); font-size: 0.8rem;">
+                &copy; 2024 LUMEN Studio - Carolina Pineda. Designed by Z.ai.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== ANIMACIONES DE ENTRADA (ANIME.JS) =====
+        
+        // 1. Texto Hero
+        anime.timeline({easing: 'easeOutExpo'})
+            .add({
+                targets: '.hero-title',
+                translateY: [100, 0],
+                opacity: [0, 1],
+                duration: 2000,
+                delay: anime.stagger(200)
+            })
+            .add({
+                targets: '.hero-subtitle',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 1500
+            }, '-=1500')
+            .add({
+                targets: '.hero-btn',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 1500
+            }, '-=1300');
+
+        // 2. Parallax sutil
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX * -0.02);
+            const moveY = (e.clientY * -0.02);
+            anime({
+                targets: '.anime-parallax',
+                translateX: moveX,
+                translateY: moveY,
+                duration: 1000,
+                easing: 'easeOutQuad'
+            });
+        });
+
+        // 3. Scroll Animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    
+                    if(entry.target.classList.contains('fade-up')) {
+                        anime({
+                            targets: entry.target,
+                            translateY: [40, 0],
+                            opacity: [0, 1],
+                            duration: 1200,
+                            easing: 'easeOutCubic'
+                        });
+                        observer.unobserve(entry.target);
+                    }
+
+                    if(entry.target.classList.contains('counter')) {
+                        const value = parseInt(entry.target.getAttribute('data-target'));
+                        anime({
+                            targets: entry.target,
+                            innerHTML: [0, value],
+                            round: 1,
+                            easing: 'easeOutExpo',
+                            duration: 2500
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+        document.querySelectorAll('.counter').forEach(el => observer.observe(el));
+
+        // ===== SLIDER DE TESTIMONIOS =====
+        const texts = document.querySelectorAll('.testimonial-text');
+        let currentTestimonial = 0;
+
+        function rotateTestimonials() {
+            texts[currentTestimonial].classList.remove('active');
+            currentTestimonial = (currentTestimonial + 1) % texts.length;
+            texts[currentTestimonial].classList.add('active');
+            
+            anime({
+                targets: texts[currentTestimonial],
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 1000,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        setInterval(rotateTestimonials, 6000);
+
+        // ===== HEADER SCROLL EFFECT =====
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if(navLinks.classList.contains('active')){
+                anime({
+                    targets: '#nav-links li',
+                    translateX: [50, 0],
+                    opacity: [0, 1],
+                    delay: anime.stagger(100),
+                    easing: 'easeOutCubic'
+                });
+            }
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ===== FORMULARIO =====
+        document.getElementById('reservaForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Enviando...";
+            
+            anime({
+                targets: btn,
+                scale: [1, 0.95, 1],
+                duration: 300,
+                easing: 'easeInOutQuad'
+            });
+
+            setTimeout(() => {
+                btn.innerText = "¡Reserva Enviada!";
+                btn.style.background = "var(--gray-900)";
+                btn.style.color = "var(--white)";
+                btn.style.borderColor = "var(--gray-900)";
+                e.target.reset();
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = "transparent";
+                    btn.style.color = "var(--gray-900)";
+                    btn.style.borderColor = "var(--gray-300)";
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
